@@ -19,6 +19,15 @@ const (
 func (e V3IncidentsAssigneeType) ToPointer() *V3IncidentsAssigneeType {
 	return &e
 }
+
+// V3IncidentsAssigneeTypeValues returns every known V3IncidentsAssigneeType value in schema order.
+func V3IncidentsAssigneeTypeValues() []V3IncidentsAssigneeType {
+	return []V3IncidentsAssigneeType{
+		V3IncidentsAssigneeTypeUser,
+		V3IncidentsAssigneeTypeEscalationpolicy,
+		V3IncidentsAssigneeTypeSquad,
+	}
+}
 func (e *V3IncidentsAssigneeType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

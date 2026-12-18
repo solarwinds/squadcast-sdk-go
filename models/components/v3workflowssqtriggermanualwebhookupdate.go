@@ -17,6 +17,13 @@ const (
 func (e V3WorkflowsSqTriggerManualWebhookUpdateName) ToPointer() *V3WorkflowsSqTriggerManualWebhookUpdateName {
 	return &e
 }
+
+// V3WorkflowsSqTriggerManualWebhookUpdateNameValues returns every known V3WorkflowsSqTriggerManualWebhookUpdateName value in schema order.
+func V3WorkflowsSqTriggerManualWebhookUpdateNameValues() []V3WorkflowsSqTriggerManualWebhookUpdateName {
+	return []V3WorkflowsSqTriggerManualWebhookUpdateName{
+		V3WorkflowsSqTriggerManualWebhookUpdateNameSqTriggerManualWebhook,
+	}
+}
 func (e *V3WorkflowsSqTriggerManualWebhookUpdateName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

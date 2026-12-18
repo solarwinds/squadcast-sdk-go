@@ -18,6 +18,15 @@ const (
 func (e V3UsersUpdateUserRequestRole) ToPointer() *V3UsersUpdateUserRequestRole {
 	return &e
 }
+
+// V3UsersUpdateUserRequestRoleValues returns every known V3UsersUpdateUserRequestRole value in schema order.
+func V3UsersUpdateUserRequestRoleValues() []V3UsersUpdateUserRequestRole {
+	return []V3UsersUpdateUserRequestRole{
+		V3UsersUpdateUserRequestRoleAccountOwner,
+		V3UsersUpdateUserRequestRoleUser,
+		V3UsersUpdateUserRequestRoleStakeholder,
+	}
+}
 func (e *V3UsersUpdateUserRequestRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -26,6 +26,22 @@ const (
 func (e V3UsersGlobalRBACAbilityName) ToPointer() *V3UsersGlobalRBACAbilityName {
 	return &e
 }
+
+// V3UsersGlobalRBACAbilityNameValues returns every known V3UsersGlobalRBACAbilityName value in schema order.
+func V3UsersGlobalRBACAbilityNameValues() []V3UsersGlobalRBACAbilityName {
+	return []V3UsersGlobalRBACAbilityName{
+		V3UsersGlobalRBACAbilityNameManageAPITokens,
+		V3UsersGlobalRBACAbilityNameManageBilling,
+		V3UsersGlobalRBACAbilityNameManageExtensions,
+		V3UsersGlobalRBACAbilityNameManageTeams,
+		V3UsersGlobalRBACAbilityNameManageUsers,
+		V3UsersGlobalRBACAbilityNameManageWebhooks,
+		V3UsersGlobalRBACAbilityNameManageOrganizationAnalytics,
+		V3UsersGlobalRBACAbilityNameManagePostmortemTemplates,
+		V3UsersGlobalRBACAbilityNameManageAuditLogs,
+		V3UsersGlobalRBACAbilityNameManageFeatureSettings,
+	}
+}
 func (e *V3UsersGlobalRBACAbilityName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

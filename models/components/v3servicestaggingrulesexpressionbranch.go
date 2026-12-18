@@ -32,6 +32,27 @@ const (
 func (e V3ServicesTaggingRulesExpressionBranchOp) ToPointer() *V3ServicesTaggingRulesExpressionBranchOp {
 	return &e
 }
+
+// V3ServicesTaggingRulesExpressionBranchOpValues returns every known V3ServicesTaggingRulesExpressionBranchOp value in schema order.
+func V3ServicesTaggingRulesExpressionBranchOpValues() []V3ServicesTaggingRulesExpressionBranchOp {
+	return []V3ServicesTaggingRulesExpressionBranchOp{
+		V3ServicesTaggingRulesExpressionBranchOpIs,
+		V3ServicesTaggingRulesExpressionBranchOpIsNot,
+		V3ServicesTaggingRulesExpressionBranchOpMatches,
+		V3ServicesTaggingRulesExpressionBranchOpNotContains,
+		V3ServicesTaggingRulesExpressionBranchOpGt,
+		V3ServicesTaggingRulesExpressionBranchOpLt,
+		V3ServicesTaggingRulesExpressionBranchOpGtEq,
+		V3ServicesTaggingRulesExpressionBranchOpLtEq,
+		V3ServicesTaggingRulesExpressionBranchOpCall,
+		V3ServicesTaggingRulesExpressionBranchOpFieldIs,
+		V3ServicesTaggingRulesExpressionBranchOpFieldIsNot,
+		V3ServicesTaggingRulesExpressionBranchOpFieldGt,
+		V3ServicesTaggingRulesExpressionBranchOpFieldLt,
+		V3ServicesTaggingRulesExpressionBranchOpFieldGtEq,
+		V3ServicesTaggingRulesExpressionBranchOpFieldLtEq,
+	}
+}
 func (e *V3ServicesTaggingRulesExpressionBranchOp) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -128,7 +149,14 @@ func CreateV3ServicesTaggingRulesExpressionBranchRHSFloat32(float32T float32) V3
 	}
 }
 
-func (u *V3ServicesTaggingRulesExpressionBranchRHS) UnmarshalJSON(data []byte) error {
+func (u *V3ServicesTaggingRulesExpressionBranchRHS) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = V3ServicesTaggingRulesExpressionBranchRHS{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var str string = ""
 	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {

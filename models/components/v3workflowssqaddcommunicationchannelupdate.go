@@ -17,6 +17,13 @@ const (
 func (e V3WorkflowsSqAddCommunicationChannelUpdateName) ToPointer() *V3WorkflowsSqAddCommunicationChannelUpdateName {
 	return &e
 }
+
+// V3WorkflowsSqAddCommunicationChannelUpdateNameValues returns every known V3WorkflowsSqAddCommunicationChannelUpdateName value in schema order.
+func V3WorkflowsSqAddCommunicationChannelUpdateNameValues() []V3WorkflowsSqAddCommunicationChannelUpdateName {
+	return []V3WorkflowsSqAddCommunicationChannelUpdateName{
+		V3WorkflowsSqAddCommunicationChannelUpdateNameSqAddCommunicationChannel,
+	}
+}
 func (e *V3WorkflowsSqAddCommunicationChannelUpdateName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

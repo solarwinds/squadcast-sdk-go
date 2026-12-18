@@ -40,7 +40,14 @@ func CreateStatusInteger(integer int64) Status {
 	}
 }
 
-func (u *Status) UnmarshalJSON(data []byte) error {
+func (u *Status) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = Status{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var str string = ""
 	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {

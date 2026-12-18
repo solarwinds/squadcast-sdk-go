@@ -17,6 +17,13 @@ const (
 func (e V3WorkflowsSlackCreateIncidentChannelName) ToPointer() *V3WorkflowsSlackCreateIncidentChannelName {
 	return &e
 }
+
+// V3WorkflowsSlackCreateIncidentChannelNameValues returns every known V3WorkflowsSlackCreateIncidentChannelName value in schema order.
+func V3WorkflowsSlackCreateIncidentChannelNameValues() []V3WorkflowsSlackCreateIncidentChannelName {
+	return []V3WorkflowsSlackCreateIncidentChannelName{
+		V3WorkflowsSlackCreateIncidentChannelNameSlackCreateIncidentChannel,
+	}
+}
 func (e *V3WorkflowsSlackCreateIncidentChannelName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

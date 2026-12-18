@@ -17,6 +17,13 @@ const (
 func (e V3WorkflowsUpdateIncidentPriorityUpdateName) ToPointer() *V3WorkflowsUpdateIncidentPriorityUpdateName {
 	return &e
 }
+
+// V3WorkflowsUpdateIncidentPriorityUpdateNameValues returns every known V3WorkflowsUpdateIncidentPriorityUpdateName value in schema order.
+func V3WorkflowsUpdateIncidentPriorityUpdateNameValues() []V3WorkflowsUpdateIncidentPriorityUpdateName {
+	return []V3WorkflowsUpdateIncidentPriorityUpdateName{
+		V3WorkflowsUpdateIncidentPriorityUpdateNameSqUpdateIncidentPriority,
+	}
+}
 func (e *V3WorkflowsUpdateIncidentPriorityUpdateName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,6 +51,18 @@ const (
 
 func (e V3WorkflowsUpdateIncidentPriorityUpdatePriority) ToPointer() *V3WorkflowsUpdateIncidentPriorityUpdatePriority {
 	return &e
+}
+
+// V3WorkflowsUpdateIncidentPriorityUpdatePriorityValues returns every known V3WorkflowsUpdateIncidentPriorityUpdatePriority value in schema order.
+func V3WorkflowsUpdateIncidentPriorityUpdatePriorityValues() []V3WorkflowsUpdateIncidentPriorityUpdatePriority {
+	return []V3WorkflowsUpdateIncidentPriorityUpdatePriority{
+		V3WorkflowsUpdateIncidentPriorityUpdatePriorityP1,
+		V3WorkflowsUpdateIncidentPriorityUpdatePriorityP2,
+		V3WorkflowsUpdateIncidentPriorityUpdatePriorityP3,
+		V3WorkflowsUpdateIncidentPriorityUpdatePriorityP4,
+		V3WorkflowsUpdateIncidentPriorityUpdatePriorityP5,
+		V3WorkflowsUpdateIncidentPriorityUpdatePriorityUnset,
+	}
 }
 func (e *V3WorkflowsUpdateIncidentPriorityUpdatePriority) UnmarshalJSON(data []byte) error {
 	var v string

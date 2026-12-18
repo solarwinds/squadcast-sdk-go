@@ -17,6 +17,13 @@ const (
 func (e V3WorkflowsSqMakeHTTPCallName) ToPointer() *V3WorkflowsSqMakeHTTPCallName {
 	return &e
 }
+
+// V3WorkflowsSqMakeHTTPCallNameValues returns every known V3WorkflowsSqMakeHTTPCallName value in schema order.
+func V3WorkflowsSqMakeHTTPCallNameValues() []V3WorkflowsSqMakeHTTPCallName {
+	return []V3WorkflowsSqMakeHTTPCallName{
+		V3WorkflowsSqMakeHTTPCallNameSqMakeHTTPCall,
+	}
+}
 func (e *V3WorkflowsSqMakeHTTPCallName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -43,6 +50,17 @@ const (
 
 func (e V3WorkflowsSqMakeHTTPCallMethod) ToPointer() *V3WorkflowsSqMakeHTTPCallMethod {
 	return &e
+}
+
+// V3WorkflowsSqMakeHTTPCallMethodValues returns every known V3WorkflowsSqMakeHTTPCallMethod value in schema order.
+func V3WorkflowsSqMakeHTTPCallMethodValues() []V3WorkflowsSqMakeHTTPCallMethod {
+	return []V3WorkflowsSqMakeHTTPCallMethod{
+		V3WorkflowsSqMakeHTTPCallMethodGet,
+		V3WorkflowsSqMakeHTTPCallMethodPost,
+		V3WorkflowsSqMakeHTTPCallMethodPut,
+		V3WorkflowsSqMakeHTTPCallMethodPatch,
+		V3WorkflowsSqMakeHTTPCallMethodDelete,
+	}
 }
 func (e *V3WorkflowsSqMakeHTTPCallMethod) UnmarshalJSON(data []byte) error {
 	var v string

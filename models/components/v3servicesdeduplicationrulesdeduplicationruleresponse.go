@@ -17,6 +17,14 @@ const (
 func (e V3ServicesDeduplicationRulesDeduplicationRuleResponseTimeUnit) ToPointer() *V3ServicesDeduplicationRulesDeduplicationRuleResponseTimeUnit {
 	return &e
 }
+
+// V3ServicesDeduplicationRulesDeduplicationRuleResponseTimeUnitValues returns every known V3ServicesDeduplicationRulesDeduplicationRuleResponseTimeUnit value in schema order.
+func V3ServicesDeduplicationRulesDeduplicationRuleResponseTimeUnitValues() []V3ServicesDeduplicationRulesDeduplicationRuleResponseTimeUnit {
+	return []V3ServicesDeduplicationRulesDeduplicationRuleResponseTimeUnit{
+		V3ServicesDeduplicationRulesDeduplicationRuleResponseTimeUnitMinute,
+		V3ServicesDeduplicationRulesDeduplicationRuleResponseTimeUnitHour,
+	}
+}
 func (e *V3ServicesDeduplicationRulesDeduplicationRuleResponseTimeUnit) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

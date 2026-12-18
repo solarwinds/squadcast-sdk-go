@@ -18,6 +18,15 @@ const (
 func (e V3SLOSLOActionType) ToPointer() *V3SLOSLOActionType {
 	return &e
 }
+
+// V3SLOSLOActionTypeValues returns every known V3SLOSLOActionType value in schema order.
+func V3SLOSLOActionTypeValues() []V3SLOSLOActionType {
+	return []V3SLOSLOActionType{
+		V3SLOSLOActionTypeService,
+		V3SLOSLOActionTypeUser,
+		V3SLOSLOActionTypeSquad,
+	}
+}
 func (e *V3SLOSLOActionType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

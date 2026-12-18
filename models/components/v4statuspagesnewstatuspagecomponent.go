@@ -17,6 +17,14 @@ const (
 func (e V4StatusPagesNewStatusPageComponentType) ToPointer() *V4StatusPagesNewStatusPageComponentType {
 	return &e
 }
+
+// V4StatusPagesNewStatusPageComponentTypeValues returns every known V4StatusPagesNewStatusPageComponentType value in schema order.
+func V4StatusPagesNewStatusPageComponentTypeValues() []V4StatusPagesNewStatusPageComponentType {
+	return []V4StatusPagesNewStatusPageComponentType{
+		V4StatusPagesNewStatusPageComponentTypeComponent,
+		V4StatusPagesNewStatusPageComponentTypeGroup,
+	}
+}
 func (e *V4StatusPagesNewStatusPageComponentType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

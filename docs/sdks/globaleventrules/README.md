@@ -12,6 +12,7 @@
 * [GetRuleset](#getruleset) - Get Ruleset
 * [UpdateRuleset](#updateruleset) - Update Ruleset
 * [UpdateRule](#updaterule) - Update Rule by ID
+* [GlobalEventRulesRotateGlobalEventRuleRoutingKey](#globaleventrulesrotateglobaleventruleroutingkey) - Rotate Global Event Rule Routing Key
 
 ## List
 
@@ -539,6 +540,73 @@ func main() {
 ### Response
 
 **[*operations.GlobalEventRulesUpdateRuleByIDResponse](../../models/operations/globaleventrulesupdaterulebyidresponse.md), error**
+
+### Errors
+
+| Error Type                         | Status Code                        | Content Type                       |
+| ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| apierrors.BadRequestError          | 400                                | application/json                   |
+| apierrors.UnauthorizedError        | 401                                | application/json                   |
+| apierrors.PaymentRequiredError     | 402                                | application/json                   |
+| apierrors.ForbiddenError           | 403                                | application/json                   |
+| apierrors.NotFoundError            | 404                                | application/json                   |
+| apierrors.ConflictError            | 409                                | application/json                   |
+| apierrors.UnprocessableEntityError | 422                                | application/json                   |
+| apierrors.InternalServerError      | 500                                | application/json                   |
+| apierrors.BadGatewayError          | 502                                | application/json                   |
+| apierrors.ServiceUnavailableError  | 503                                | application/json                   |
+| apierrors.GatewayTimeoutError      | 504                                | application/json                   |
+| apierrors.APIError                 | 4XX, 5XX                           | \*/\*                              |
+
+## GlobalEventRulesRotateGlobalEventRuleRoutingKey
+
+Replace the GER's routing key with a new randomly generated one, for example after a key has leaked.
+
+The old routing key, and the routing URL and email address that embed it, stop accepting events within about 30 seconds. There is no grace period: update every sender with the new URL.
+
+Requires permission to update the GER. The rotation is recorded in the audit log without the key.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="GlobalEventRules_rotateGlobalEventRuleRoutingKey" method="post" path="/v3/global-event-rules/{ger_id}/rotate-routing-key" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	squadcastsdk "github.com/solarwinds/squadcast-sdk-go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := squadcastsdk.New(
+        squadcastsdk.WithSecurity(os.Getenv("SQUADCASTSDK_REFRESH_TOKEN_AUTH")),
+    )
+
+    res, err := s.GlobalEventRules.GlobalEventRulesRotateGlobalEventRuleRoutingKey(ctx, 316831)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |
+| `gerID`                                                  | `int64`                                                  | :heavy_check_mark:                                       | N/A                                                      |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |
+
+### Response
+
+**[*operations.GlobalEventRulesRotateGlobalEventRuleRoutingKeyResponse](../../models/operations/globaleventrulesrotateglobaleventruleroutingkeyresponse.md), error**
 
 ### Errors
 

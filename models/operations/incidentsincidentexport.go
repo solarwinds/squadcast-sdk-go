@@ -14,16 +14,16 @@ type IncidentsIncidentExportRequest struct {
 	// Defines the format of the export.
 	Type                            components.V3IncidentsExportFormat                         `queryParam:"style=form,explode=false,name=type"`
 	OwnerID                         string                                                     `queryParam:"style=form,explode=false,name=owner_id"`
-	Status                          []string                                                   `queryParam:"style=form,explode=false,name=status"`
-	Services                        []string                                                   `queryParam:"style=form,explode=false,name=services"`
-	Sources                         []string                                                   `queryParam:"style=form,explode=false,name=sources"`
-	AssignedTo                      []string                                                   `queryParam:"style=form,explode=false,name=assigned_to"`
-	AssignedToUserIDsAndTheirSquads []string                                                   `queryParam:"style=form,explode=false,name=assignedToUserIDsAndTheirSquads"`
+	Status                          []string                                                   `queryParam:"style=form,explode=true,name=status"`
+	Services                        []string                                                   `queryParam:"style=form,explode=true,name=services"`
+	Sources                         []string                                                   `queryParam:"style=form,explode=true,name=sources"`
+	AssignedTo                      []string                                                   `queryParam:"style=form,explode=true,name=assigned_to"`
+	AssignedToUserIDsAndTheirSquads []string                                                   `queryParam:"style=form,explode=true,name=assignedToUserIDsAndTheirSquads"`
 	ServiceOwner                    *string                                                    `queryParam:"style=form,explode=false,name=service_owner"`
-	Priority                        []components.V3IncidentsIncidentPriority                   `queryParam:"style=form,explode=false,name=priority"`
-	Tags                            []string                                                   `queryParam:"style=form,explode=false,name=tags"`
+	Priority                        []components.V3IncidentsIncidentPriority                   `queryParam:"style=form,explode=true,name=priority"`
+	Tags                            []string                                                   `queryParam:"style=form,explode=true,name=tags"`
 	SloAffecting                    *components.V3IncidentsIncidentExportRequestSloAffecting   `queryParam:"style=form,explode=false,name=slo_affecting"`
-	Slos                            []int                                                      `queryParam:"style=form,explode=false,name=slos"`
+	Slos                            []int                                                      `queryParam:"style=form,explode=true,name=slos"`
 	IsStarred                       *components.V3IncidentsIncidentExportRequestIsStarred      `queryParam:"style=form,explode=false,name=is_starred"`
 	TextFilter                      *string                                                    `queryParam:"style=form,explode=false,name=textFilter"`
 	Notes                           *components.V3IncidentsIncidentExportRequestNotes          `queryParam:"style=form,explode=false,name=notes"`

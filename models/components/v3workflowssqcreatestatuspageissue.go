@@ -17,6 +17,13 @@ const (
 func (e V3WorkflowsSqCreateStatusPageIssueName) ToPointer() *V3WorkflowsSqCreateStatusPageIssueName {
 	return &e
 }
+
+// V3WorkflowsSqCreateStatusPageIssueNameValues returns every known V3WorkflowsSqCreateStatusPageIssueName value in schema order.
+func V3WorkflowsSqCreateStatusPageIssueNameValues() []V3WorkflowsSqCreateStatusPageIssueName {
+	return []V3WorkflowsSqCreateStatusPageIssueName{
+		V3WorkflowsSqCreateStatusPageIssueNameSqAddStatusPageIssue,
+	}
+}
 func (e *V3WorkflowsSqCreateStatusPageIssueName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

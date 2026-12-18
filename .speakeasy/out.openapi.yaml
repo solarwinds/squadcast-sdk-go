@@ -431,7 +431,6 @@ paths:
             type: "array"
             items:
               type: "string"
-          explode: false
         - name: "resource[]"
           in: "query"
           required: false
@@ -439,7 +438,6 @@ paths:
             type: "array"
             items:
               type: "string"
-          explode: false
         - name: "actor[]"
           in: "query"
           required: false
@@ -447,7 +445,6 @@ paths:
             type: "array"
             items:
               type: "string"
-          explode: false
         - name: "team[]"
           in: "query"
           required: false
@@ -455,7 +452,6 @@ paths:
             type: "array"
             items:
               type: "string"
-          explode: false
         - name: "client[]"
           in: "query"
           required: false
@@ -467,7 +463,6 @@ paths:
                 - "web"
                 - "mobile"
                 - "terraform"
-          explode: false
       responses:
         "200":
           description: "The request has succeeded."
@@ -4260,6 +4255,152 @@ paths:
               $ref: "#/components/schemas/V3.GlobalEventRules.UpdateGlobalEventRuleRequest"
       x-speakeasy-group: globalEventRules
       x-speakeasy-name-override: updateById
+  /v3/global-event-rules/{ger_id}/rotate-routing-key:
+    post:
+      operationId: "GlobalEventRules_rotateGlobalEventRuleRoutingKey"
+      summary: "Rotate Global Event Rule Routing Key"
+      description: "Replace the GER's routing key with a new randomly generated one, for example after a key has leaked.\n\nThe old routing key, and the routing URL and email address that embed it, stop accepting events within about 30 seconds. There is no grace period: update every sender with the new URL.\n\nRequires permission to update the GER. The rotation is recorded in the audit log without the key."
+      parameters:
+        - name: "ger_id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+      responses:
+        "200":
+          description: "The request has succeeded."
+          content:
+            application/json:
+              schema:
+                type: "object"
+                required:
+                  - "data"
+                properties:
+                  data:
+                    $ref: "#/components/schemas/V3.GlobalEventRules.RotateGlobalEventRuleRoutingKeyResponse"
+        "400":
+          description: "The server could not understand the request due to invalid syntax."
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "401":
+          description: "Access is unauthorized."
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "402":
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "403":
+          description: "Access is forbidden."
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "404":
+          description: "The server cannot find the requested resource."
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "409":
+          description: "The request conflicts with the current state of the server."
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "422":
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "500":
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "502":
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "503":
+          description: "Service unavailable."
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "504":
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+      tags:
+        - "Global Event Rules"
   /v3/global-event-rules/{ger_id}/rulesets:
     post:
       operationId: "GlobalEventRules_createRuleset"
@@ -18456,6 +18597,152 @@ paths:
               $ref: "#/components/schemas/V3.Services.Overlay.UpdateDedupKeyOverlayRequest"
       x-speakeasy-group: services
       x-speakeasy-name-override: updateDedupKeyOverlay
+  /v3/services/{serviceID}/rotate-api-key:
+    post:
+      operationId: "Services_rotateServiceApiKey"
+      summary: "Rotate Service API Key"
+      description: "Replace the service's API key with a new randomly generated one, for example after a key has leaked.\n\nThe old key, and every webhook URL that embeds it, stops accepting alerts within about 2 minutes. There is no grace period: update every alert source that sends to this service with the new URL.\nIf the service email address uses the default prefix (the old API key), it is rotated to the new key as well; a custom email prefix is left unchanged.\nAlerts for incidents that are already open may not deduplicate or auto-resolve against new alerts.\n\nRequires permission to update the service. The rotation is recorded in the audit log without the key."
+      parameters:
+        - name: "serviceID"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "The request has succeeded."
+          content:
+            application/json:
+              schema:
+                type: "object"
+                required:
+                  - "data"
+                properties:
+                  data:
+                    $ref: "#/components/schemas/V3.Services.RotateServiceApiKeyResponse"
+        "400":
+          description: "The server could not understand the request due to invalid syntax."
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "401":
+          description: "Access is unauthorized."
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "402":
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "403":
+          description: "Access is forbidden."
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "404":
+          description: "The server cannot find the requested resource."
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "409":
+          description: "The request conflicts with the current state of the server."
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "422":
+          description: "Client error"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "500":
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "502":
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "503":
+          description: "Service unavailable."
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+        "504":
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  meta:
+                    $ref: "#/components/schemas/Common.V3.ErrorMeta"
+                required:
+                  - "meta"
+      tags:
+        - "Services"
   /v3/services/{serviceID}/routing-rules:
     get:
       operationId: "RoutingRules_getRoutingRules"
@@ -24657,7 +24944,6 @@ paths:
             type: "array"
             items:
               type: "string"
-          explode: false
         - name: "actions"
           in: "query"
           required: false
@@ -24665,7 +24951,6 @@ paths:
             type: "array"
             items:
               type: "string"
-          explode: false
         - name: "tags"
           in: "query"
           required: false
@@ -24673,7 +24958,6 @@ paths:
             type: "array"
             items:
               type: "string"
-          explode: false
         - name: "owner"
           in: "query"
           required: false
@@ -24681,7 +24965,6 @@ paths:
             type: "array"
             items:
               type: "string"
-          explode: false
         - name: "created_by"
           in: "query"
           required: false
@@ -24689,7 +24972,6 @@ paths:
             type: "array"
             items:
               type: "string"
-          explode: false
         - name: "updated_by"
           in: "query"
           required: false
@@ -24697,7 +24979,6 @@ paths:
             type: "array"
             items:
               type: "string"
-          explode: false
         - name: "enabled"
           in: "query"
           required: false
@@ -26691,7 +26972,6 @@ paths:
             type: "array"
             items:
               type: "integer"
-          explode: false
         - name: "participants"
           in: "query"
           required: false
@@ -26699,7 +26979,6 @@ paths:
             type: "array"
             items:
               type: "string"
-          explode: false
         - name: "scheduleName"
           in: "query"
           required: false
@@ -26743,7 +27022,6 @@ paths:
             type: "array"
             items:
               type: "string"
-          explode: false
         - name: "withoutEscalationPolicy"
           in: "query"
           required: false
@@ -34140,7 +34418,6 @@ components:
         type: "array"
         items:
           type: "string"
-      explode: false
     V3.Incidents.IncidentExportRequest.assigned_to:
       name: "assigned_to"
       in: "query"
@@ -34149,7 +34426,6 @@ components:
         type: "array"
         items:
           type: "string"
-      explode: false
     V3.Incidents.IncidentExportRequest.end_time:
       name: "end_time"
       in: "query"
@@ -34193,7 +34469,6 @@ components:
         type: "array"
         items:
           $ref: "#/components/schemas/V3.Incidents.IncidentPriority"
-      explode: false
     V3.Incidents.IncidentExportRequest.retrospectives:
       name: "retrospectives"
       in: "query"
@@ -34219,7 +34494,6 @@ components:
         type: "array"
         items:
           type: "string"
-      explode: false
     V3.Incidents.IncidentExportRequest.slo_affecting:
       name: "slo_affecting"
       in: "query"
@@ -34240,7 +34514,6 @@ components:
         items:
           type: "integer"
           format: "int32"
-      explode: false
     V3.Incidents.IncidentExportRequest.sort_by:
       name: "sort_by"
       in: "query"
@@ -34259,7 +34532,6 @@ components:
         type: "array"
         items:
           type: "string"
-      explode: false
     V3.Incidents.IncidentExportRequest.start_time:
       name: "start_time"
       in: "query"
@@ -34276,7 +34548,6 @@ components:
         type: "array"
         items:
           type: "string"
-      explode: false
     V3.Incidents.IncidentExportRequest.tags:
       name: "tags"
       in: "query"
@@ -34285,7 +34556,6 @@ components:
         type: "array"
         items:
           type: "string"
-      explode: false
     V3.Incidents.IncidentExportRequest.textFilter:
       name: "textFilter"
       in: "query"
@@ -35825,6 +36095,14 @@ components:
           type: "array"
           items:
             type: "integer"
+    V3.GlobalEventRules.RotateGlobalEventRuleRoutingKeyResponse:
+      type: "object"
+      required:
+        - "routing_key"
+      properties:
+        routing_key:
+          type: "string"
+          description: "The new routing key."
     V3.GlobalEventRules.RuleAction:
       type: "object"
       required:
@@ -39497,6 +39775,18 @@ components:
           required:
             - "template"
             - "duration"
+    V3.Services.RotateServiceApiKeyResponse:
+      type: "object"
+      required:
+        - "api_key"
+        - "email"
+      properties:
+        api_key:
+          type: "string"
+          description: "The new API key."
+        email:
+          type: "string"
+          description: "The service email address after rotation: changed only if it used the default prefix (the old API key)."
     V3.Services.RoutingRules.CreateOrUpdateRoutingRulesRequest:
       type: "object"
       required:

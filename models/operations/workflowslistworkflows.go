@@ -11,12 +11,12 @@ type WorkflowsListWorkflowsRequest struct {
 	PageSize   *int64   `queryParam:"style=form,explode=false,name=page_size"`
 	PageNumber *int64   `queryParam:"style=form,explode=false,name=page_number"`
 	Search     *string  `queryParam:"style=form,explode=false,name=search"`
-	Event      []string `queryParam:"style=form,explode=false,name=event"`
-	Actions    []string `queryParam:"style=form,explode=false,name=actions"`
-	Tags       []string `queryParam:"style=form,explode=false,name=tags"`
-	Owner      []string `queryParam:"style=form,explode=false,name=owner"`
-	CreatedBy  []string `queryParam:"style=form,explode=false,name=created_by"`
-	UpdatedBy  []string `queryParam:"style=form,explode=false,name=updated_by"`
+	Event      []string `queryParam:"style=form,explode=true,name=event"`
+	Actions    []string `queryParam:"style=form,explode=true,name=actions"`
+	Tags       []string `queryParam:"style=form,explode=true,name=tags"`
+	Owner      []string `queryParam:"style=form,explode=true,name=owner"`
+	CreatedBy  []string `queryParam:"style=form,explode=true,name=created_by"`
+	UpdatedBy  []string `queryParam:"style=form,explode=true,name=updated_by"`
 	Enabled    *string  `queryParam:"style=form,explode=false,name=enabled"`
 }
 

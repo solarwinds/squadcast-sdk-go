@@ -17,6 +17,14 @@ const (
 func (e V3ServicesServiceMaintainerType) ToPointer() *V3ServicesServiceMaintainerType {
 	return &e
 }
+
+// V3ServicesServiceMaintainerTypeValues returns every known V3ServicesServiceMaintainerType value in schema order.
+func V3ServicesServiceMaintainerTypeValues() []V3ServicesServiceMaintainerType {
+	return []V3ServicesServiceMaintainerType{
+		V3ServicesServiceMaintainerTypeUser,
+		V3ServicesServiceMaintainerTypeSquad,
+	}
+}
 func (e *V3ServicesServiceMaintainerType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

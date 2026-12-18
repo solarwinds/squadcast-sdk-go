@@ -17,6 +17,13 @@ const (
 func (e V3WorkflowsSqAddIncidentNoteUpdateName) ToPointer() *V3WorkflowsSqAddIncidentNoteUpdateName {
 	return &e
 }
+
+// V3WorkflowsSqAddIncidentNoteUpdateNameValues returns every known V3WorkflowsSqAddIncidentNoteUpdateName value in schema order.
+func V3WorkflowsSqAddIncidentNoteUpdateNameValues() []V3WorkflowsSqAddIncidentNoteUpdateName {
+	return []V3WorkflowsSqAddIncidentNoteUpdateName{
+		V3WorkflowsSqAddIncidentNoteUpdateNameSqAddIncidentNote,
+	}
+}
 func (e *V3WorkflowsSqAddIncidentNoteUpdateName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

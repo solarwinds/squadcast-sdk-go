@@ -17,6 +17,13 @@ const (
 func (e V3WorkflowsMsTeamsMessageUserName) ToPointer() *V3WorkflowsMsTeamsMessageUserName {
 	return &e
 }
+
+// V3WorkflowsMsTeamsMessageUserNameValues returns every known V3WorkflowsMsTeamsMessageUserName value in schema order.
+func V3WorkflowsMsTeamsMessageUserNameValues() []V3WorkflowsMsTeamsMessageUserName {
+	return []V3WorkflowsMsTeamsMessageUserName{
+		V3WorkflowsMsTeamsMessageUserNameMsteamsMessageUser,
+	}
+}
 func (e *V3WorkflowsMsTeamsMessageUserName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

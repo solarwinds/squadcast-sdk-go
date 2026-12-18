@@ -17,6 +17,13 @@ const (
 func (e CommonV3RBACOwnerType) ToPointer() *CommonV3RBACOwnerType {
 	return &e
 }
+
+// CommonV3RBACOwnerTypeValues returns every known CommonV3RBACOwnerType value in schema order.
+func CommonV3RBACOwnerTypeValues() []CommonV3RBACOwnerType {
+	return []CommonV3RBACOwnerType{
+		CommonV3RBACOwnerTypeTeam,
+	}
+}
 func (e *CommonV3RBACOwnerType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

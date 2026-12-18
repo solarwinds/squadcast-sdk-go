@@ -17,6 +17,13 @@ const (
 func (e V3WorkflowsSqSendEmailName) ToPointer() *V3WorkflowsSqSendEmailName {
 	return &e
 }
+
+// V3WorkflowsSqSendEmailNameValues returns every known V3WorkflowsSqSendEmailName value in schema order.
+func V3WorkflowsSqSendEmailNameValues() []V3WorkflowsSqSendEmailName {
+	return []V3WorkflowsSqSendEmailName{
+		V3WorkflowsSqSendEmailNameSqSendEmail,
+	}
+}
 func (e *V3WorkflowsSqSendEmailName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

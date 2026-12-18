@@ -227,7 +227,16 @@ func CreateBadRequestResponseBodyError2(responseBodyError2 ResponseBodyError2) B
 	}
 }
 
-func (u *BadRequest) UnmarshalJSON(data []byte) error {
+func (u *BadRequest) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = BadRequest{
+		HTTPMeta: previous.HTTPMeta,
+	}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var responseBodyError1 ResponseBodyError1 = ResponseBodyError1{}
 	if err := utils.UnmarshalJSON(data, &responseBodyError1, "", true, nil); err == nil {

@@ -17,6 +17,13 @@ const (
 func (e V3WorkflowsSlackArchiveChannelName) ToPointer() *V3WorkflowsSlackArchiveChannelName {
 	return &e
 }
+
+// V3WorkflowsSlackArchiveChannelNameValues returns every known V3WorkflowsSlackArchiveChannelName value in schema order.
+func V3WorkflowsSlackArchiveChannelNameValues() []V3WorkflowsSlackArchiveChannelName {
+	return []V3WorkflowsSlackArchiveChannelName{
+		V3WorkflowsSlackArchiveChannelNameSlackArchiveChannel,
+	}
+}
 func (e *V3WorkflowsSlackArchiveChannelName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

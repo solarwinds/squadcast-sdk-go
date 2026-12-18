@@ -1,9 +1,9 @@
-speakeasyVersion: 1.791.4
+speakeasyVersion: 1.814.6
 sources:
     Squadcast:
         sourceNamespace: squadcast
-        sourceRevisionDigest: sha256:e8c19a312651a7dccde6f6c5602b8b9f6ab680ad2813d0a522a943c05443996f
-        sourceBlobDigest: sha256:1848be39851b6a2b354e6621b592d9bdf23de3c894bbf1145c9dcecd4cadbeef
+        sourceRevisionDigest: sha256:f8492539f982e0ee2c0fb702521048fd49b91cb752e7a776c70311e2b586caa9
+        sourceBlobDigest: sha256:01522fcfa28f792f950020104d7acb182e20b21b42d7a044b29a14c1c88f635f
         tags:
             - latest
             - 1.0.0
@@ -11,17 +11,17 @@ targets:
     squadcast-sdk:
         source: Squadcast
         sourceNamespace: squadcast
-        sourceRevisionDigest: sha256:e8c19a312651a7dccde6f6c5602b8b9f6ab680ad2813d0a522a943c05443996f
-        sourceBlobDigest: sha256:1848be39851b6a2b354e6621b592d9bdf23de3c894bbf1145c9dcecd4cadbeef
+        sourceRevisionDigest: sha256:f8492539f982e0ee2c0fb702521048fd49b91cb752e7a776c70311e2b586caa9
+        sourceBlobDigest: sha256:01522fcfa28f792f950020104d7acb182e20b21b42d7a044b29a14c1c88f635f
         codeSamplesNamespace: squadcast-go-code-samples
-        codeSamplesRevisionDigest: sha256:e213180a70414aaab53f0575a48918449c4a4c7197b4563c0787d420eb74a6bb
+        codeSamplesRevisionDigest: sha256:273009d76acb96d07ca4cc57d11dbe5ceea4e99ecb50974a11989b3de77b2701
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
     sources:
         Squadcast:
             inputs:
-                - location: https://raw.githubusercontent.com/solarwinds-cloud/sq-squadcast-public-api-docs/main/build/openapi3/openapi.json
+                - location: https://raw.githubusercontent.com/solarwinds-cloud/sq-squadcast-public-api-docs/main/build/openapi3/user-scoped/openapi.json
                   authHeader: Authorization
                   authSecret: $openapi_doc_auth_token
             overlays:

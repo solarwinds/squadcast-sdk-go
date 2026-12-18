@@ -17,6 +17,14 @@ const (
 func (e V3IncidentsIncidentExportRequestSortBy) ToPointer() *V3IncidentsIncidentExportRequestSortBy {
 	return &e
 }
+
+// V3IncidentsIncidentExportRequestSortByValues returns every known V3IncidentsIncidentExportRequestSortBy value in schema order.
+func V3IncidentsIncidentExportRequestSortByValues() []V3IncidentsIncidentExportRequestSortBy {
+	return []V3IncidentsIncidentExportRequestSortBy{
+		V3IncidentsIncidentExportRequestSortByTime,
+		V3IncidentsIncidentExportRequestSortByPriority,
+	}
+}
 func (e *V3IncidentsIncidentExportRequestSortBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
