@@ -18,6 +18,13 @@ const (
 func (e V3WorkflowsActionRequestUpdateName) ToPointer() *V3WorkflowsActionRequestUpdateName {
 	return &e
 }
+
+// V3WorkflowsActionRequestUpdateNameValues returns every known V3WorkflowsActionRequestUpdateName value in schema order.
+func V3WorkflowsActionRequestUpdateNameValues() []V3WorkflowsActionRequestUpdateName {
+	return []V3WorkflowsActionRequestUpdateName{
+		V3WorkflowsActionRequestUpdateNameSqAttachRunbooks,
+	}
+}
 func (e *V3WorkflowsActionRequestUpdateName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -298,7 +305,14 @@ func CreateV3WorkflowsActionRequestUpdateAny(anyT any) V3WorkflowsActionRequestU
 	}
 }
 
-func (u *V3WorkflowsActionRequestUpdate) UnmarshalJSON(data []byte) error {
+func (u *V3WorkflowsActionRequestUpdate) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = V3WorkflowsActionRequestUpdate{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var v3WorkflowsActionRequestUpdateSqAttachRunbooks V3WorkflowsActionRequestUpdateSqAttachRunbooks = V3WorkflowsActionRequestUpdateSqAttachRunbooks{}
 	if err := utils.UnmarshalJSON(data, &v3WorkflowsActionRequestUpdateSqAttachRunbooks, "", true, nil); err == nil {

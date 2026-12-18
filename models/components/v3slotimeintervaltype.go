@@ -17,6 +17,14 @@ const (
 func (e V3SLOTimeIntervalType) ToPointer() *V3SLOTimeIntervalType {
 	return &e
 }
+
+// V3SLOTimeIntervalTypeValues returns every known V3SLOTimeIntervalType value in schema order.
+func V3SLOTimeIntervalTypeValues() []V3SLOTimeIntervalType {
+	return []V3SLOTimeIntervalType{
+		V3SLOTimeIntervalTypeFixed,
+		V3SLOTimeIntervalTypeRolling,
+	}
+}
 func (e *V3SLOTimeIntervalType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

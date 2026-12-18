@@ -17,6 +17,13 @@ const (
 func (e V3WorkflowsMsTeamsCreateMeetingLinkUpdateName) ToPointer() *V3WorkflowsMsTeamsCreateMeetingLinkUpdateName {
 	return &e
 }
+
+// V3WorkflowsMsTeamsCreateMeetingLinkUpdateNameValues returns every known V3WorkflowsMsTeamsCreateMeetingLinkUpdateName value in schema order.
+func V3WorkflowsMsTeamsCreateMeetingLinkUpdateNameValues() []V3WorkflowsMsTeamsCreateMeetingLinkUpdateName {
+	return []V3WorkflowsMsTeamsCreateMeetingLinkUpdateName{
+		V3WorkflowsMsTeamsCreateMeetingLinkUpdateNameMsteamsCreateMeetingLink,
+	}
+}
 func (e *V3WorkflowsMsTeamsCreateMeetingLinkUpdateName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

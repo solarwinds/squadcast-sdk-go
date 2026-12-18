@@ -17,6 +17,14 @@ const (
 func (e V3IncidentsIncidentExportRequestIsStarred) ToPointer() *V3IncidentsIncidentExportRequestIsStarred {
 	return &e
 }
+
+// V3IncidentsIncidentExportRequestIsStarredValues returns every known V3IncidentsIncidentExportRequestIsStarred value in schema order.
+func V3IncidentsIncidentExportRequestIsStarredValues() []V3IncidentsIncidentExportRequestIsStarred {
+	return []V3IncidentsIncidentExportRequestIsStarred{
+		V3IncidentsIncidentExportRequestIsStarredYes,
+		V3IncidentsIncidentExportRequestIsStarredNo,
+	}
+}
 func (e *V3IncidentsIncidentExportRequestIsStarred) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

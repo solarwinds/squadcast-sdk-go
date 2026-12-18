@@ -1,0 +1,9 @@
+# V3ServicesRotateServiceAPIKeyResponse
+
+
+## Fields
+
+| Field                                                                                                   | Type                                                                                                    | Required                                                                                                | Description                                                                                             |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `APIKey`                                                                                                | `string`                                                                                                | :heavy_check_mark:                                                                                      | The new API key.                                                                                        |
+| `Email`                                                                                                 | `string`                                                                                                | :heavy_check_mark:                                                                                      | The service email address after rotation: changed only if it used the default prefix (the old API key). |

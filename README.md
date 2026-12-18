@@ -226,6 +226,7 @@ func main() {
 * [GetRuleset](docs/sdks/globaleventrules/README.md#getruleset) - Get Ruleset
 * [UpdateRuleset](docs/sdks/globaleventrules/README.md#updateruleset) - Update Ruleset
 * [UpdateRule](docs/sdks/globaleventrules/README.md#updaterule) - Update Rule by ID
+* [GlobalEventRulesRotateGlobalEventRuleRoutingKey](docs/sdks/globaleventrules/README.md#globaleventrulesrotateglobaleventruleroutingkey) - Rotate Global Event Rule Routing Key
 
 #### [GlobalEventRules.Rules](docs/sdks/rules/README.md)
 
@@ -414,6 +415,7 @@ func main() {
 * [CreateOrUpdateAptaConfig](docs/sdks/services/README.md#createorupdateaptaconfig) - Auto Pause Transient Alerts (APTA)
 * [UpsertIagConfig](docs/sdks/services/README.md#upsertiagconfig) - Intelligent Alert Grouping (IAG)
 * [UpdateNotificationDelayConfig](docs/sdks/services/README.md#updatenotificationdelayconfig) - Delayed Notification Config
+* [ServicesRotateServiceAPIKey](docs/sdks/services/README.md#servicesrotateserviceapikey) - Rotate Service API Key
 * [CreateOrUpdateDependencies](docs/sdks/services/README.md#createorupdatedependencies) - Create or Update Dependencies
 * [CreateOrUpdateNotificationTemplateOverlay](docs/sdks/services/README.md#createorupdatenotificationtemplateoverlay) - Create or Update Notification Template Overlay
 * [GetAllDedupKeyOverlays](docs/sdks/services/README.md#getalldedupkeyoverlays) - Get All Dedup Key Overlay by Service

@@ -119,7 +119,14 @@ func CreateOverlayUpdateDedupKeyOverlayResponseBodyResponseBody2(responseBody2 R
 	}
 }
 
-func (u *OverlayUpdateDedupKeyOverlayResponseBody) UnmarshalJSON(data []byte) error {
+func (u *OverlayUpdateDedupKeyOverlayResponseBody) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = OverlayUpdateDedupKeyOverlayResponseBody{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var responseBody1 ResponseBody1 = ResponseBody1{}
 	if err := utils.UnmarshalJSON(data, &responseBody1, "", true, nil); err == nil {

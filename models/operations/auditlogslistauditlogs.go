@@ -21,6 +21,15 @@ const (
 func (e Client) ToPointer() *Client {
 	return &e
 }
+
+// ClientValues returns every known Client value in schema order.
+func ClientValues() []Client {
+	return []Client{
+		ClientWeb,
+		ClientMobile,
+		ClientTerraform,
+	}
+}
 func (e *Client) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,11 +53,11 @@ type AuditLogsListAuditLogsRequest struct {
 	PageNumber int64      `queryParam:"style=form,explode=false,name=pageNumber"`
 	StartDate  types.Date `queryParam:"style=form,explode=false,name=startDate"`
 	EndDate    types.Date `queryParam:"style=form,explode=false,name=endDate"`
-	Action     []string   `queryParam:"style=form,explode=false,name=action[]"`
-	Resource   []string   `queryParam:"style=form,explode=false,name=resource[]"`
-	Actor      []string   `queryParam:"style=form,explode=false,name=actor[]"`
-	Team       []string   `queryParam:"style=form,explode=false,name=team[]"`
-	Client     []Client   `queryParam:"style=form,explode=false,name=client[]"`
+	Action     []string   `queryParam:"style=form,explode=true,name=action[]"`
+	Resource   []string   `queryParam:"style=form,explode=true,name=resource[]"`
+	Actor      []string   `queryParam:"style=form,explode=true,name=actor[]"`
+	Team       []string   `queryParam:"style=form,explode=true,name=team[]"`
+	Client     []Client   `queryParam:"style=form,explode=true,name=client[]"`
 }
 
 func (a AuditLogsListAuditLogsRequest) MarshalJSON() ([]byte, error) {

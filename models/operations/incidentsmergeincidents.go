@@ -41,7 +41,14 @@ func CreateIncidentsMergeIncidentsRequestV3IncidentsMergeIntoNewParentRequest(v3
 	}
 }
 
-func (u *IncidentsMergeIncidentsRequest) UnmarshalJSON(data []byte) error {
+func (u *IncidentsMergeIncidentsRequest) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = IncidentsMergeIncidentsRequest{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var v3IncidentsMergeIntoExistingParentRequest components.V3IncidentsMergeIntoExistingParentRequest = components.V3IncidentsMergeIntoExistingParentRequest{}
 	if err := utils.UnmarshalJSON(data, &v3IncidentsMergeIntoExistingParentRequest, "", true, nil); err == nil {

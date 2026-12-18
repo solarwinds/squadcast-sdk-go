@@ -17,6 +17,14 @@ const (
 func (e V3SLOSLOOwnerType) ToPointer() *V3SLOSLOOwnerType {
 	return &e
 }
+
+// V3SLOSLOOwnerTypeValues returns every known V3SLOSLOOwnerType value in schema order.
+func V3SLOSLOOwnerTypeValues() []V3SLOSLOOwnerType {
+	return []V3SLOSLOOwnerType{
+		V3SLOSLOOwnerTypeUser,
+		V3SLOSLOOwnerTypeSquad,
+	}
+}
 func (e *V3SLOSLOOwnerType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

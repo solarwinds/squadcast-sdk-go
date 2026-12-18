@@ -17,6 +17,14 @@ const (
 func (e V3ServicesDedupInitConfigTimeUnit) ToPointer() *V3ServicesDedupInitConfigTimeUnit {
 	return &e
 }
+
+// V3ServicesDedupInitConfigTimeUnitValues returns every known V3ServicesDedupInitConfigTimeUnit value in schema order.
+func V3ServicesDedupInitConfigTimeUnitValues() []V3ServicesDedupInitConfigTimeUnit {
+	return []V3ServicesDedupInitConfigTimeUnit{
+		V3ServicesDedupInitConfigTimeUnitMinute,
+		V3ServicesDedupInitConfigTimeUnitHour,
+	}
+}
 func (e *V3ServicesDedupInitConfigTimeUnit) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

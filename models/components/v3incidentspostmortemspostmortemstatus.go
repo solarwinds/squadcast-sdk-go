@@ -19,6 +19,15 @@ const (
 func (e V3IncidentsPostmortemsPostmortemStatus) ToPointer() *V3IncidentsPostmortemsPostmortemStatus {
 	return &e
 }
+
+// V3IncidentsPostmortemsPostmortemStatusValues returns every known V3IncidentsPostmortemsPostmortemStatus value in schema order.
+func V3IncidentsPostmortemsPostmortemStatusValues() []V3IncidentsPostmortemsPostmortemStatus {
+	return []V3IncidentsPostmortemsPostmortemStatus{
+		V3IncidentsPostmortemsPostmortemStatusInProgress,
+		V3IncidentsPostmortemsPostmortemStatusUnderReview,
+		V3IncidentsPostmortemsPostmortemStatusPublished,
+	}
+}
 func (e *V3IncidentsPostmortemsPostmortemStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -21,6 +21,17 @@ const (
 func (e V3IncidentsIncidentPriority) ToPointer() *V3IncidentsIncidentPriority {
 	return &e
 }
+
+// V3IncidentsIncidentPriorityValues returns every known V3IncidentsIncidentPriority value in schema order.
+func V3IncidentsIncidentPriorityValues() []V3IncidentsIncidentPriority {
+	return []V3IncidentsIncidentPriority{
+		V3IncidentsIncidentPriorityP1,
+		V3IncidentsIncidentPriorityP2,
+		V3IncidentsIncidentPriorityP3,
+		V3IncidentsIncidentPriorityP4,
+		V3IncidentsIncidentPriorityP5,
+	}
+}
 func (e *V3IncidentsIncidentPriority) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

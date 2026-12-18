@@ -17,6 +17,14 @@ const (
 func (e V3WorkflowsCreateWorkflowRequestOwnerType) ToPointer() *V3WorkflowsCreateWorkflowRequestOwnerType {
 	return &e
 }
+
+// V3WorkflowsCreateWorkflowRequestOwnerTypeValues returns every known V3WorkflowsCreateWorkflowRequestOwnerType value in schema order.
+func V3WorkflowsCreateWorkflowRequestOwnerTypeValues() []V3WorkflowsCreateWorkflowRequestOwnerType {
+	return []V3WorkflowsCreateWorkflowRequestOwnerType{
+		V3WorkflowsCreateWorkflowRequestOwnerTypeUser,
+		V3WorkflowsCreateWorkflowRequestOwnerTypeSquad,
+	}
+}
 func (e *V3WorkflowsCreateWorkflowRequestOwnerType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

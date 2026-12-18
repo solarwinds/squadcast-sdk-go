@@ -46,6 +46,13 @@ const (
 func (e Name) ToPointer() *Name {
 	return &e
 }
+
+// NameValues returns every known Name value in schema order.
+func NameValues() []Name {
+	return []Name{
+		NameSqAttachRunbooks,
+	}
+}
 func (e *Name) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -321,7 +328,14 @@ func CreateWorkflowsUpdateWorkflowActionResponseBodyAny(anyT any) WorkflowsUpdat
 	}
 }
 
-func (u *WorkflowsUpdateWorkflowActionResponseBody) UnmarshalJSON(data []byte) error {
+func (u *WorkflowsUpdateWorkflowActionResponseBody) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = WorkflowsUpdateWorkflowActionResponseBody{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var sqAttachRunbooks SqAttachRunbooks = SqAttachRunbooks{}
 	if err := utils.UnmarshalJSON(data, &sqAttachRunbooks, "", true, nil); err == nil {

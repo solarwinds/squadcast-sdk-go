@@ -28,6 +28,23 @@ const (
 func (e V3ExtensionsMSTeamsEventClassEnum) ToPointer() *V3ExtensionsMSTeamsEventClassEnum {
 	return &e
 }
+
+// V3ExtensionsMSTeamsEventClassEnumValues returns every known V3ExtensionsMSTeamsEventClassEnum value in schema order.
+func V3ExtensionsMSTeamsEventClassEnumValues() []V3ExtensionsMSTeamsEventClassEnum {
+	return []V3ExtensionsMSTeamsEventClassEnum{
+		V3ExtensionsMSTeamsEventClassEnumIncidentTriggered,
+		V3ExtensionsMSTeamsEventClassEnumIncidentRetriggered,
+		V3ExtensionsMSTeamsEventClassEnumIncidentAcknowledged,
+		V3ExtensionsMSTeamsEventClassEnumIncidentResolved,
+		V3ExtensionsMSTeamsEventClassEnumIncidentReassigned,
+		V3ExtensionsMSTeamsEventClassEnumIncidentNotesAdded,
+		V3ExtensionsMSTeamsEventClassEnumIncidentPostmortemStarted,
+		V3ExtensionsMSTeamsEventClassEnumIncidentPriorityUpdated,
+		V3ExtensionsMSTeamsEventClassEnumIncidentSnoozed,
+		V3ExtensionsMSTeamsEventClassEnumIncidentUnsnoozed,
+		V3ExtensionsMSTeamsEventClassEnumIncidentDelayedNotificationsResumed,
+	}
+}
 func (e *V3ExtensionsMSTeamsEventClassEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -95,7 +112,14 @@ func CreateV3ExtensionsMSTeamsEventClassV3ExtensionsMSTeamsEventClassEnum(v3Exte
 	}
 }
 
-func (u *V3ExtensionsMSTeamsEventClass) UnmarshalJSON(data []byte) error {
+func (u *V3ExtensionsMSTeamsEventClass) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = V3ExtensionsMSTeamsEventClass{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var str string = ""
 	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {

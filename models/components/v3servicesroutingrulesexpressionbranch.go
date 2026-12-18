@@ -32,6 +32,27 @@ const (
 func (e V3ServicesRoutingRulesExpressionBranchOp) ToPointer() *V3ServicesRoutingRulesExpressionBranchOp {
 	return &e
 }
+
+// V3ServicesRoutingRulesExpressionBranchOpValues returns every known V3ServicesRoutingRulesExpressionBranchOp value in schema order.
+func V3ServicesRoutingRulesExpressionBranchOpValues() []V3ServicesRoutingRulesExpressionBranchOp {
+	return []V3ServicesRoutingRulesExpressionBranchOp{
+		V3ServicesRoutingRulesExpressionBranchOpIs,
+		V3ServicesRoutingRulesExpressionBranchOpIsNot,
+		V3ServicesRoutingRulesExpressionBranchOpMatches,
+		V3ServicesRoutingRulesExpressionBranchOpNotContains,
+		V3ServicesRoutingRulesExpressionBranchOpGt,
+		V3ServicesRoutingRulesExpressionBranchOpLt,
+		V3ServicesRoutingRulesExpressionBranchOpGtEq,
+		V3ServicesRoutingRulesExpressionBranchOpLtEq,
+		V3ServicesRoutingRulesExpressionBranchOpCall,
+		V3ServicesRoutingRulesExpressionBranchOpFieldIs,
+		V3ServicesRoutingRulesExpressionBranchOpFieldIsNot,
+		V3ServicesRoutingRulesExpressionBranchOpFieldGt,
+		V3ServicesRoutingRulesExpressionBranchOpFieldLt,
+		V3ServicesRoutingRulesExpressionBranchOpFieldGtEq,
+		V3ServicesRoutingRulesExpressionBranchOpFieldLtEq,
+	}
+}
 func (e *V3ServicesRoutingRulesExpressionBranchOp) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -128,7 +149,14 @@ func CreateV3ServicesRoutingRulesExpressionBranchRHSFloat32(float32T float32) V3
 	}
 }
 
-func (u *V3ServicesRoutingRulesExpressionBranchRHS) UnmarshalJSON(data []byte) error {
+func (u *V3ServicesRoutingRulesExpressionBranchRHS) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = V3ServicesRoutingRulesExpressionBranchRHS{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var str string = ""
 	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {

@@ -18,6 +18,14 @@ const (
 func (e V3IncidentsExportFormat) ToPointer() *V3IncidentsExportFormat {
 	return &e
 }
+
+// V3IncidentsExportFormatValues returns every known V3IncidentsExportFormat value in schema order.
+func V3IncidentsExportFormatValues() []V3IncidentsExportFormat {
+	return []V3IncidentsExportFormat{
+		V3IncidentsExportFormatJSON,
+		V3IncidentsExportFormatCsv,
+	}
+}
 func (e *V3IncidentsExportFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

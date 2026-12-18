@@ -20,6 +20,17 @@ const (
 func (e StatusEnum) ToPointer() *StatusEnum {
 	return &e
 }
+
+// StatusEnumValues returns every known StatusEnum value in schema order.
+func StatusEnumValues() []StatusEnum {
+	return []StatusEnum{
+		StatusEnumQueued,
+		StatusEnumRunning,
+		StatusEnumSuccessful,
+		StatusEnumPartial,
+		StatusEnumFailed,
+	}
+}
 func (e *StatusEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

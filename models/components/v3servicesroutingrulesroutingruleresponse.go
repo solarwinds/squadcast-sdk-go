@@ -18,6 +18,15 @@ const (
 func (e V3ServicesRoutingRulesRoutingRuleResponseEntityType) ToPointer() *V3ServicesRoutingRulesRoutingRuleResponseEntityType {
 	return &e
 }
+
+// V3ServicesRoutingRulesRoutingRuleResponseEntityTypeValues returns every known V3ServicesRoutingRulesRoutingRuleResponseEntityType value in schema order.
+func V3ServicesRoutingRulesRoutingRuleResponseEntityTypeValues() []V3ServicesRoutingRulesRoutingRuleResponseEntityType {
+	return []V3ServicesRoutingRulesRoutingRuleResponseEntityType{
+		V3ServicesRoutingRulesRoutingRuleResponseEntityTypeUser,
+		V3ServicesRoutingRulesRoutingRuleResponseEntityTypeSquad,
+		V3ServicesRoutingRulesRoutingRuleResponseEntityTypeEscalationPolicy,
+	}
+}
 func (e *V3ServicesRoutingRulesRoutingRuleResponseEntityType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

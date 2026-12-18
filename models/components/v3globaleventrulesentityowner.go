@@ -18,6 +18,15 @@ const (
 func (e V3GlobalEventRulesEntityOwnerType) ToPointer() *V3GlobalEventRulesEntityOwnerType {
 	return &e
 }
+
+// V3GlobalEventRulesEntityOwnerTypeValues returns every known V3GlobalEventRulesEntityOwnerType value in schema order.
+func V3GlobalEventRulesEntityOwnerTypeValues() []V3GlobalEventRulesEntityOwnerType {
+	return []V3GlobalEventRulesEntityOwnerType{
+		V3GlobalEventRulesEntityOwnerTypeTeam,
+		V3GlobalEventRulesEntityOwnerTypeUser,
+		V3GlobalEventRulesEntityOwnerTypeSquad,
+	}
+}
 func (e *V3GlobalEventRulesEntityOwnerType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

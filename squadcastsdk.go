@@ -2,7 +2,7 @@
 
 package squadcastsdk
 
-// Generated from OpenAPI doc version 1.0.0 and generator version 2.926.8
+// Generated from OpenAPI doc version 1.0.0 and generator version 2.973.6
 
 import (
 	"context"
@@ -213,10 +213,13 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *SquadcastSDK {
 	sdk := &SquadcastSDK{
-		SDKVersion: "1.7.3",
+		SDKVersion: "1.8.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:  "speakeasy-sdk/go 1.7.3 2.926.8 1.0.0 github.com/solarwinds/squadcast-sdk-go",
-			ServerList: ServerList,
+			UserAgent:         "speakeasy-sdk/go 1.8.0 2.973.6 1.0.0 github.com/solarwinds/squadcast-sdk-go",
+			SDKVersion:        "1.8.0",
+			GenVersion:        "2.973.6",
+			OpenAPIDocVersion: "1.0.0",
+			ServerList:        ServerList,
 		},
 		hooks: hooks.New(),
 	}

@@ -13,6 +13,7 @@
 * [CreateOrUpdateAptaConfig](#createorupdateaptaconfig) - Auto Pause Transient Alerts (APTA)
 * [UpsertIagConfig](#upsertiagconfig) - Intelligent Alert Grouping (IAG)
 * [UpdateNotificationDelayConfig](#updatenotificationdelayconfig) - Delayed Notification Config
+* [ServicesRotateServiceAPIKey](#servicesrotateserviceapikey) - Rotate Service API Key
 * [CreateOrUpdateDependencies](#createorupdatedependencies) - Create or Update Dependencies
 * [CreateOrUpdateNotificationTemplateOverlay](#createorupdatenotificationtemplateoverlay) - Create or Update Notification Template Overlay
 * [GetAllDedupKeyOverlays](#getalldedupkeyoverlays) - Get All Dedup Key Overlay by Service
@@ -595,6 +596,75 @@ func main() {
 ### Response
 
 **[*operations.ServicesDelayedNotificationConfigResponse](../../models/operations/servicesdelayednotificationconfigresponse.md), error**
+
+### Errors
+
+| Error Type                         | Status Code                        | Content Type                       |
+| ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| apierrors.BadRequestError          | 400                                | application/json                   |
+| apierrors.UnauthorizedError        | 401                                | application/json                   |
+| apierrors.PaymentRequiredError     | 402                                | application/json                   |
+| apierrors.ForbiddenError           | 403                                | application/json                   |
+| apierrors.NotFoundError            | 404                                | application/json                   |
+| apierrors.ConflictError            | 409                                | application/json                   |
+| apierrors.UnprocessableEntityError | 422                                | application/json                   |
+| apierrors.InternalServerError      | 500                                | application/json                   |
+| apierrors.BadGatewayError          | 502                                | application/json                   |
+| apierrors.ServiceUnavailableError  | 503                                | application/json                   |
+| apierrors.GatewayTimeoutError      | 504                                | application/json                   |
+| apierrors.APIError                 | 4XX, 5XX                           | \*/\*                              |
+
+## ServicesRotateServiceAPIKey
+
+Replace the service's API key with a new randomly generated one, for example after a key has leaked.
+
+The old key, and every webhook URL that embeds it, stops accepting alerts within about 2 minutes. There is no grace period: update every alert source that sends to this service with the new URL.
+If the service email address uses the default prefix (the old API key), it is rotated to the new key as well; a custom email prefix is left unchanged.
+Alerts for incidents that are already open may not deduplicate or auto-resolve against new alerts.
+
+Requires permission to update the service. The rotation is recorded in the audit log without the key.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="Services_rotateServiceApiKey" method="post" path="/v3/services/{serviceID}/rotate-api-key" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	squadcastsdk "github.com/solarwinds/squadcast-sdk-go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := squadcastsdk.New(
+        squadcastsdk.WithSecurity(os.Getenv("SQUADCASTSDK_REFRESH_TOKEN_AUTH")),
+    )
+
+    res, err := s.Services.ServicesRotateServiceAPIKey(ctx, "<id>")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |
+| `serviceID`                                              | `string`                                                 | :heavy_check_mark:                                       | N/A                                                      |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |
+
+### Response
+
+**[*operations.ServicesRotateServiceAPIKeyResponse](../../models/operations/servicesrotateserviceapikeyresponse.md), error**
 
 ### Errors
 

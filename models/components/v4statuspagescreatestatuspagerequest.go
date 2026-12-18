@@ -18,6 +18,15 @@ const (
 func (e V4StatusPagesCreateStatusPageRequestOwnerType) ToPointer() *V4StatusPagesCreateStatusPageRequestOwnerType {
 	return &e
 }
+
+// V4StatusPagesCreateStatusPageRequestOwnerTypeValues returns every known V4StatusPagesCreateStatusPageRequestOwnerType value in schema order.
+func V4StatusPagesCreateStatusPageRequestOwnerTypeValues() []V4StatusPagesCreateStatusPageRequestOwnerType {
+	return []V4StatusPagesCreateStatusPageRequestOwnerType{
+		V4StatusPagesCreateStatusPageRequestOwnerTypeTeam,
+		V4StatusPagesCreateStatusPageRequestOwnerTypeUser,
+		V4StatusPagesCreateStatusPageRequestOwnerTypeSquad,
+	}
+}
 func (e *V4StatusPagesCreateStatusPageRequestOwnerType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

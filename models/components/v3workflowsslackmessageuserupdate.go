@@ -17,6 +17,13 @@ const (
 func (e V3WorkflowsSlackMessageUserUpdateName) ToPointer() *V3WorkflowsSlackMessageUserUpdateName {
 	return &e
 }
+
+// V3WorkflowsSlackMessageUserUpdateNameValues returns every known V3WorkflowsSlackMessageUserUpdateName value in schema order.
+func V3WorkflowsSlackMessageUserUpdateNameValues() []V3WorkflowsSlackMessageUserUpdateName {
+	return []V3WorkflowsSlackMessageUserUpdateName{
+		V3WorkflowsSlackMessageUserUpdateNameSlackMessageUser,
+	}
+}
 func (e *V3WorkflowsSlackMessageUserUpdateName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

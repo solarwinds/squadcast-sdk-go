@@ -89,6 +89,14 @@ const (
 func (e ExportType) ToPointer() *ExportType {
 	return &e
 }
+
+// ExportTypeValues returns every known ExportType value in schema order.
+func ExportTypeValues() []ExportType {
+	return []ExportType{
+		ExportTypeCsv,
+		ExportTypeJSON,
+	}
+}
 func (e *ExportType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

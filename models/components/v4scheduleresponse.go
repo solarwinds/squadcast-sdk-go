@@ -17,6 +17,14 @@ const (
 func (e V4ScheduleResponseOwnerType) ToPointer() *V4ScheduleResponseOwnerType {
 	return &e
 }
+
+// V4ScheduleResponseOwnerTypeValues returns every known V4ScheduleResponseOwnerType value in schema order.
+func V4ScheduleResponseOwnerTypeValues() []V4ScheduleResponseOwnerType {
+	return []V4ScheduleResponseOwnerType{
+		V4ScheduleResponseOwnerTypeUser,
+		V4ScheduleResponseOwnerTypeSquad,
+	}
+}
 func (e *V4ScheduleResponseOwnerType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

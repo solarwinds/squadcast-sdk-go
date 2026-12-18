@@ -22,6 +22,19 @@ const (
 func (e V3WorkflowsWorkflowTrigger) ToPointer() *V3WorkflowsWorkflowTrigger {
 	return &e
 }
+
+// V3WorkflowsWorkflowTriggerValues returns every known V3WorkflowsWorkflowTrigger value in schema order.
+func V3WorkflowsWorkflowTriggerValues() []V3WorkflowsWorkflowTrigger {
+	return []V3WorkflowsWorkflowTrigger{
+		V3WorkflowsWorkflowTriggerIncidentTriggered,
+		V3WorkflowsWorkflowTriggerIncidentAcknowledged,
+		V3WorkflowsWorkflowTriggerIncidentResolved,
+		V3WorkflowsWorkflowTriggerIncidentReassigned,
+		V3WorkflowsWorkflowTriggerIncidentTagUpdated,
+		V3WorkflowsWorkflowTriggerIncidentPriorityUpdated,
+		V3WorkflowsWorkflowTriggerIncidentNoteAdded,
+	}
+}
 func (e *V3WorkflowsWorkflowTrigger) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -32,6 +32,27 @@ const (
 func (e V3ServicesDeduplicationRulesExpressionBranchOp) ToPointer() *V3ServicesDeduplicationRulesExpressionBranchOp {
 	return &e
 }
+
+// V3ServicesDeduplicationRulesExpressionBranchOpValues returns every known V3ServicesDeduplicationRulesExpressionBranchOp value in schema order.
+func V3ServicesDeduplicationRulesExpressionBranchOpValues() []V3ServicesDeduplicationRulesExpressionBranchOp {
+	return []V3ServicesDeduplicationRulesExpressionBranchOp{
+		V3ServicesDeduplicationRulesExpressionBranchOpIs,
+		V3ServicesDeduplicationRulesExpressionBranchOpIsNot,
+		V3ServicesDeduplicationRulesExpressionBranchOpMatches,
+		V3ServicesDeduplicationRulesExpressionBranchOpNotContains,
+		V3ServicesDeduplicationRulesExpressionBranchOpGt,
+		V3ServicesDeduplicationRulesExpressionBranchOpLt,
+		V3ServicesDeduplicationRulesExpressionBranchOpGtEq,
+		V3ServicesDeduplicationRulesExpressionBranchOpLtEq,
+		V3ServicesDeduplicationRulesExpressionBranchOpCall,
+		V3ServicesDeduplicationRulesExpressionBranchOpFieldIs,
+		V3ServicesDeduplicationRulesExpressionBranchOpFieldIsNot,
+		V3ServicesDeduplicationRulesExpressionBranchOpFieldGt,
+		V3ServicesDeduplicationRulesExpressionBranchOpFieldLt,
+		V3ServicesDeduplicationRulesExpressionBranchOpFieldGtEq,
+		V3ServicesDeduplicationRulesExpressionBranchOpFieldLtEq,
+	}
+}
 func (e *V3ServicesDeduplicationRulesExpressionBranchOp) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -128,7 +149,14 @@ func CreateV3ServicesDeduplicationRulesExpressionBranchRHSFloat32(float32T float
 	}
 }
 
-func (u *V3ServicesDeduplicationRulesExpressionBranchRHS) UnmarshalJSON(data []byte) error {
+func (u *V3ServicesDeduplicationRulesExpressionBranchRHS) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = V3ServicesDeduplicationRulesExpressionBranchRHS{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var str string = ""
 	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {

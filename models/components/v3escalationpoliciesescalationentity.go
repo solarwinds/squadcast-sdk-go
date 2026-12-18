@@ -20,6 +20,16 @@ const (
 func (e V3EscalationPoliciesEscalationEntityType) ToPointer() *V3EscalationPoliciesEscalationEntityType {
 	return &e
 }
+
+// V3EscalationPoliciesEscalationEntityTypeValues returns every known V3EscalationPoliciesEscalationEntityType value in schema order.
+func V3EscalationPoliciesEscalationEntityTypeValues() []V3EscalationPoliciesEscalationEntityType {
+	return []V3EscalationPoliciesEscalationEntityType{
+		V3EscalationPoliciesEscalationEntityTypeUser,
+		V3EscalationPoliciesEscalationEntityTypeSquad,
+		V3EscalationPoliciesEscalationEntityTypeSchedule,
+		V3EscalationPoliciesEscalationEntityTypeSchedulev2,
+	}
+}
 func (e *V3EscalationPoliciesEscalationEntityType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

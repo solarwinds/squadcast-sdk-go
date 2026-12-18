@@ -17,6 +17,13 @@ const (
 func (e V3WorkflowsJiraCreateTicketName) ToPointer() *V3WorkflowsJiraCreateTicketName {
 	return &e
 }
+
+// V3WorkflowsJiraCreateTicketNameValues returns every known V3WorkflowsJiraCreateTicketName value in schema order.
+func V3WorkflowsJiraCreateTicketNameValues() []V3WorkflowsJiraCreateTicketName {
+	return []V3WorkflowsJiraCreateTicketName{
+		V3WorkflowsJiraCreateTicketNameJiraCreateTicket,
+	}
+}
 func (e *V3WorkflowsJiraCreateTicketName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

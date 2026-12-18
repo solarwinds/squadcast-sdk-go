@@ -8,15 +8,15 @@ import (
 
 type SchedulesListSchedulesRequest struct {
 	TeamID                  string   `queryParam:"style=form,explode=false,name=teamID"`
-	ScheduleIDs             []int64  `queryParam:"style=form,explode=false,name=scheduleIDs"`
-	Participants            []string `queryParam:"style=form,explode=false,name=participants"`
+	ScheduleIDs             []int64  `queryParam:"style=form,explode=true,name=scheduleIDs"`
+	Participants            []string `queryParam:"style=form,explode=true,name=participants"`
 	ScheduleName            *string  `queryParam:"style=form,explode=false,name=scheduleName"`
 	MyOnCall                *bool    `queryParam:"style=form,explode=false,name=myOnCall"`
 	YouAndYourSquads        *bool    `queryParam:"style=form,explode=false,name=youAndYourSquads"`
 	Search                  *string  `queryParam:"style=form,explode=false,name=search"`
 	HidePaused              *bool    `queryParam:"style=form,explode=false,name=hidePaused"`
 	OwnerID                 *string  `queryParam:"style=form,explode=false,name=ownerID"`
-	EscalationPolicies      []string `queryParam:"style=form,explode=false,name=escalationPolicies"`
+	EscalationPolicies      []string `queryParam:"style=form,explode=true,name=escalationPolicies"`
 	WithoutEscalationPolicy *bool    `queryParam:"style=form,explode=false,name=withoutEscalationPolicy"`
 	PageSize                *int64   `queryParam:"style=form,explode=false,name=pageSize"`
 	Cursor                  *string  `queryParam:"style=form,explode=false,name=cursor"`

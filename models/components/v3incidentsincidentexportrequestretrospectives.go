@@ -17,6 +17,14 @@ const (
 func (e V3IncidentsIncidentExportRequestRetrospectives) ToPointer() *V3IncidentsIncidentExportRequestRetrospectives {
 	return &e
 }
+
+// V3IncidentsIncidentExportRequestRetrospectivesValues returns every known V3IncidentsIncidentExportRequestRetrospectives value in schema order.
+func V3IncidentsIncidentExportRequestRetrospectivesValues() []V3IncidentsIncidentExportRequestRetrospectives {
+	return []V3IncidentsIncidentExportRequestRetrospectives{
+		V3IncidentsIncidentExportRequestRetrospectivesYes,
+		V3IncidentsIncidentExportRequestRetrospectivesNo,
+	}
+}
 func (e *V3IncidentsIncidentExportRequestRetrospectives) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
